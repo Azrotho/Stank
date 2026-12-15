@@ -16,8 +16,8 @@ add_executable(stank src/client.cpp
         src/client/Player.h
         src/client/Player.cpp
         src/common/Protocol.h
-        src/client/TankShell.cpp
-        src/client/TankShell.h
+        src/client/ClientTankShell.cpp
+        src/client/ClientTankShell.h
         src/common/Enums.h
         src/common/Struct.h)
 

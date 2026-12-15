@@ -2,13 +2,13 @@
 // Created by artaxe on 14/11/2026.
 //
 
-#include "TankShell.h"
+#include "ClientTankShell.h"
 #include "../common/Constants.h"
 
 #include <gf/Transform.h>
 //branchez vous liste d'initialisation, ça sauve des vies à ce qu'il parait
 //https://www.reddit.com/r/Cplusplus/comments/10z8e5e/what_is_the_difference_between_the_member/?tl=fr
-TankShell::TankShell(float cx,float cy, float crot, float damage,int newIdOwner): texture("sprite/PNG/Retina/shotThin.png"), sprite(texture){
+ServerTankShell::ServerTankShell(float cx,float cy, float crot, float damage,int newIdOwner): texture("sprite/PNG/Retina/shotThin.png"), sprite(texture){
     setX(cx);
     setY(cy);
     setRotation(crot);
@@ -17,7 +17,7 @@ TankShell::TankShell(float cx,float cy, float crot, float damage,int newIdOwner)
 }
 
 
-void TankShell::move(float dt) {
+void ServerTankShell::move(float dt) {
     if (distanceToMake==(distanceMade+(speed*dt))) toDestroy();
     double rad = rot * (M_PI/REVERSE_ROTATION);
     x+= (float) (cos(rad)*(speed*dt));
@@ -27,11 +27,11 @@ void TankShell::move(float dt) {
     distanceMade+=speed*dt;
 }
 
-void TankShell::toDestroy() {
+void ServerTankShell::toDestroy() {
     destroyMePlease=true;
 }
 
-bool TankShell::isDestructible() const {
+bool ServerTankShell::isDestructible() const {
     return destroyMePlease;
 }
 
@@ -41,20 +41,20 @@ bool TankShell::isDestructible() const {
 /
 ******************************/
 
-void TankShell::setX(float newX){x=newX;}
-void TankShell::setY(float newY){y=newY;}
-void TankShell::setRotation(float newRotation){rot=newRotation;}
-void TankShell::setDamages(float tankDamages){damages=tankDamages;}
+void ServerTankShell::setX(float newX){x=newX;}
+void ServerTankShell::setY(float newY){y=newY;}
+void ServerTankShell::setRotation(float newRotation){rot=newRotation;}
+void ServerTankShell::setDamages(float tankDamages){damages=tankDamages;}
 
-void TankShell::setSprite(float posX,float posY, float rad, float scale){
+void ServerTankShell::setSprite(float posX,float posY, float rad, float scale){
     sprite.setPosition({posX,posY});
     sprite.setScale(scale);
     sprite.setRotation(rad);
     sprite.setAnchor(gf::Anchor::Center);
 }
 
-float TankShell::getX() const{ return x;}
-float TankShell::getY() const {return y;};
-float TankShell::getRotation() const{return rot;};
-float TankShell::getSpeed() const{return speed;};
-float TankShell::getDamages() const{return damages;};
+float ServerTankShell::getX() const{ return x;}
+float ServerTankShell::getY() const {return y;};
+float ServerTankShell::getRotation() const{return rot;};
+float ServerTankShell::getSpeed() const{return speed;};
+float ServerTankShell::getDamages() const{return damages;};
