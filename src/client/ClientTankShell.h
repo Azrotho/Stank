@@ -1,5 +1,5 @@
-#ifndef STANK_PLAYER_H
-#define STANK_PLAYER_H
+#ifndef STANK_CLIENT_TANK_SHELL_H
+#define STANK_CLIENT_TANK_SHELL_H
 #include <cmath>
 #include <gf/Sprite.h>
 #include <gf/Texture.h>
@@ -46,4 +46,4 @@ class ServerTankShell {
 };
 
 
-#endif //STANK_PLAYER_H
+#endif //STANK_CLIENT_TANK_SHELL_H
