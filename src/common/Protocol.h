@@ -117,4 +117,27 @@ Archive& operator|(Archive& ar, ServerPlayerConnect& data) {
 	return ar;
 }
 
+struct ServerShellUpdate {
+	static constexpr gf::Id type = "ServerShellUpdate"_id;
+	gf::Id id; // id de l'obus /!
+	float x;
+	float y;
+	float rot; // en degrés
+};
+
+template<typename Archive>
+Archive& operator|(Archive& ar, ServerShellUpdate& data) {
+	return ar | data.id | data.x | data.y | data.rot;
+}
+
+struct ServerShellDestroy {
+	static constexpr gf::Id type = "ServerShellDestroy"_id;
+	gf::Id id;   // ID de l'obus à supprimer
+};
+
+template<typename Archive>
+Archive& operator|(Archive& ar, ServerShellDestroy& data) {
+	return ar | data.id;
+}
+
 #endif //STANK_PROTOCOL_H
