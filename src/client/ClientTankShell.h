@@ -4,9 +4,9 @@
 #include <gf/Sprite.h>
 #include <gf/Texture.h>
 
-class ServerTankShell {
+class ClientTankShell {
 	public:
-		ServerTankShell(float x, float y, float rotation);
+		ClientTankShell(float x, float y, float rotation);
 
 		void move(float dt);
 
