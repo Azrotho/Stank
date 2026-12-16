@@ -20,7 +20,7 @@ class ClientTankShell {
 		void setX(float newX);
 		void setY(float newY);
 		void setId(gf::Id newId);
-		void setSprite(float scale);
+		void setSprite(float scale, float rotation);
 
 	private :
 		float x = 200;

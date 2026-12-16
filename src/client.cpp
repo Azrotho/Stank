@@ -186,7 +186,8 @@ int main() {
             renderer.draw(player.getSprite());
         }
         for (auto& [id, shell] : shells) {
-            shell.setSprite(2.0f);
+            float spriteRot = (shell.getOrientation()+90.0f)* (M_PI/180.0f);
+            shell.setSprite(1.0f, spriteRot);
             renderer.draw(shell.getSprite());
         }
         renderer.draw(text);

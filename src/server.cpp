@@ -69,10 +69,13 @@ int gameLoop(ServerNetworking &networking){
             }
         }
 
+        std::set<gf::Id> toDelete;
+
         for (auto& [id, shell] : serverTankShells.serverTankShells) {
             shell.move(TICK_TIME);
             if (shell.isDestructible()) {
-                serverTankShells.serverTankShells.erase(id);
+                gf::Log::info("BISOUS");
+                toDelete.insert(id);
                 for (auto& [id, player] : networking.m_players) {
                     player.send(ServerShellDestroy{shell.getId()});
                 }
@@ -81,6 +84,10 @@ int gameLoop(ServerNetworking &networking){
                     player.send(ServerShellUpdate{shell.getId(), shell.getX(), shell.getY(), shell.getRotation()});
                 }
             }
+        }
+
+        for (auto id : toDelete) {
+            serverTankShells.serverTankShells.erase(id);
         }
 
         //usleep((unsigned int) ((TICK_TIME - clock.getElapsedTime().asSeconds()) * 1000.0f));

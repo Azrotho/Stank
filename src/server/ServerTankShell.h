@@ -39,13 +39,13 @@ class ServerTankShell {
 		gf::Id id;
 		gf::Id idOwner;
 
-		float speed = 0.0f;
+		float speed = 0.2f;
         
     float damages=0.0f;
-		float distanceToMake=100.0f;
+		float distanceToMake=1.0f;
 		float distanceMade=0.0f;
 
-		bool destroyMePlease=false;
+		bool destroyMePlease = false;
 };
 
 

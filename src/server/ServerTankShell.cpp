@@ -19,7 +19,7 @@ ServerTankShell::ServerTankShell(gf::Id id, float cx,float cy, float crot, float
 
 
 void ServerTankShell::move(float dt) {
-    if (distanceToMake==(distanceMade+(speed*dt))) toDestroy();
+    if (distanceToMake == (distanceMade+(speed*dt)) ) toDestroy();
     double rad = rot * (M_PI/180.0f);
     x+= (float) (cos(rad)*(speed*dt));
     y+= (float) (sin(rad)*(speed*dt));
@@ -28,7 +28,7 @@ void ServerTankShell::move(float dt) {
 }
 
 void ServerTankShell::toDestroy() {
-    destroyMePlease=true;
+    destroyMePlease = true;
 }
 
 bool ServerTankShell::isDestructible() const {

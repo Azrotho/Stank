@@ -26,10 +26,10 @@ void ClientTankShell::setY(float newY){y=newY;}
 void ClientTankShell::setOrientation(float newOrientation){rot=newOrientation;}
 void ClientTankShell::setId(gf::Id newId){id=newId;}
 
-void ClientTankShell::setSprite(float scale){
+void ClientTankShell::setSprite(float scale, float rotation){
     sprite.setPosition({x,y});
     sprite.setScale(scale);
-    sprite.setRotation(rot);
+    sprite.setRotation(rotation);
     sprite.setAnchor(gf::Anchor::Center);
 }
 
