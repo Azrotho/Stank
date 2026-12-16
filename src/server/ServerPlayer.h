@@ -12,13 +12,14 @@
 #include <cmath>
 #include <gf/Packet.h>
 #include <gf/TcpSocket.h>
+#include <box2d/box2d.h>
 
 
 
 class ServerPlayer {
 
 	public:
-		ServerPlayer(float x, float y, float rot);
+		ServerPlayer(float x, float y, float rot, b2WorldId wId);
 		void move(bool forward,bool backward,bool right,bool left,float dt);
 		//renvoie true si un obus a été créé
 		//renvoie false sinon
@@ -27,6 +28,8 @@ class ServerPlayer {
 		float getY() const;
 		float getRotation() const;
 		float getSpeed() const;
+		b2BodyId getBodyId() const;
+		b2ShapeId getShapeId() const;
 
 		void setX(float newX);
 		void setY(float newY);
@@ -46,6 +49,8 @@ class ServerPlayer {
             packet.is(data);
             socket.sendPacket(packet);
         }
+
+		
 		
 	private :
 		void deceleration(float dt);
@@ -71,6 +76,10 @@ class ServerPlayer {
 		float x;
 		float y;
 		float rot;
+
+		b2BodyId bodyId =b2_nullBodyId;
+    	b2ShapeId shapeId =b2_nullShapeId;
+		b2Polygon box;
 };
 
 #endif //STANK_SERVERPLAYER_H

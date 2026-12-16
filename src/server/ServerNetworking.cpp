@@ -15,9 +15,10 @@
 #include "ServerUtility.h"
 #include "../common/Constants.h"
 
-ServerNetworking::ServerNetworking(gf::Random& random)
+ServerNetworking::ServerNetworking(gf::Random& random , b2WorldId worldId)
 : m_random(random)
 , m_listener(Service)
+, m_b2WorldId(worldId)
 {
     if (!m_listener) {
         throw std::runtime_error("Can not start listener.");
@@ -82,7 +83,7 @@ void ServerNetworking::run() {
             int randomX = m_random.get().computeUniformInteger(0, 400);
             int randomY = m_random.get().computeUniformInteger(0, 400);
 
-            ServerPlayer playerInstance(randomX,randomY,0);
+            ServerPlayer playerInstance(randomX,randomY,0,m_b2WorldId);
             playerInstance.id = id;
             playerInstance.socket = std::move(socket);
             playerInstance.name = ServerUtility::generateRandomName();

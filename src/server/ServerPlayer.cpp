@@ -3,13 +3,34 @@
 //
 
 #include "ServerPlayer.h"
+#include "../common/Constants.h"
 
 //branchez vous liste d'initialisation, ça sauve des vies à ce qu'il parait
 //https://www.reddit.com/r/Cplusplus/comments/10z8e5e/what_is_the_difference_between_the_member/?tl=fr
-ServerPlayer::ServerPlayer(float cx,float cy, float crot) {
+ServerPlayer::ServerPlayer(float cx,float cy, float crot, b2WorldId wId) : x(cx), y(cy), rot(crot) {
     x=cx;
     y=cy;
     rot=crot;
+
+    //init de la box
+    b2BodyDef bdef = b2DefaultBodyDef();
+    bdef.type = b2_staticBody;
+    bdef.position = b2Vec2{x, y};
+    bdef.rotation = b2MakeRot(rot);
+    bodyId = b2CreateBody(wId, &bdef);
+
+    gf::Texture text("sprite/PNG/default/tank_red.png");//pour l'instant c'est comme ça et pas autrement (à modifier j'pense)
+    gf::Sprite sprite(text);
+    gf::RectF rectfSprite = sprite.getLocalBounds();
+    gf::Vector<float,2UL> size = rectfSprite.getSize();
+    //SCALE est la scale du sprite, 2.0f car makeBox prend la moitié des size
+    float sx = size.x*SCALE/2.0f;
+    float sy = size.y*SCALE/2.0f;
+    box = b2MakeBox(sx,sy);
+
+    b2ShapeDef sdef = b2DefaultShapeDef();
+    sdef.enableContactEvents = true;
+    shapeId = b2CreatePolygonShape(bodyId, &sdef, &box);
 }
 
 void ServerPlayer::deceleration(float dt) {
@@ -77,7 +98,8 @@ void ServerPlayer::move(bool forward,bool backward,bool right,bool left,float dt
     x += (float) (cos(rad)*(speed*dt));
     y += (float) (sin(rad)*(speed*dt));
     float spriteRot = (rot-90)* (M_PI/180.0f);
-    // setSprite(x,y,spriteRot,2.0f);
+
+    b2Body_SetTransform(bodyId, b2Vec2{x, y}, b2MakeRot(spriteRot));    
 }
 
 /******************************
@@ -114,3 +136,13 @@ void ServerPlayer::setRotation(float newRotation){
 float ServerPlayer::getSpeed() const{
     return speed;
 }
+
+b2BodyId ServerPlayer::getBodyId() const{
+    return bodyId;
+}
+
+b2ShapeId ServerPlayer::getShapeId() const{
+    return shapeId;
+}
+
+

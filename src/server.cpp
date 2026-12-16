@@ -23,6 +23,8 @@ int send(){
     return 0;
 }
 
+b2WorldDef worldDef = b2DefaultWorldDef();
+b2WorldId worldId = b2CreateWorld(&worldDef);
 
 int gameLoop(ServerNetworking &networking){
     //First: Initialize the game
@@ -102,7 +104,7 @@ int gameLoop(ServerNetworking &networking){
 int main() {
     //std::thread mainThread (gameLoop);
     gf::Random random = gf::Random();
-    ServerNetworking networking = ServerNetworking(random);
+    ServerNetworking networking = ServerNetworking(random , worldId);
 
     std::thread networkingThread(&ServerNetworking::run, &networking);
 
