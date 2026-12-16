@@ -64,6 +64,8 @@ add_executable(stank_server
         src/server/ServerLobby.h
         src/common/Enums.h
         src/common/Struct.h
+        src/server/ServerTankShellManager.cpp
+        src/server/ServerTankShellManager.h
 )
 
 target_link_libraries(stank_server

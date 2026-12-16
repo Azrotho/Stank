@@ -12,6 +12,7 @@
 
 #include "common/Protocol.h"
 #include "common/Constants.h"
+#include "server/ServerTankShellManager.h"
 
 int receive(){
     return 0;
@@ -25,6 +26,7 @@ int send(){
 int gameLoop(ServerNetworking &networking){
     //First: Initialize the game
     gf::Clock clock;
+    ServerTankShellManager serverTankShells;
     //Second: start a 30 TPS loop
     while (true) {
         float dt = clock.restart().asSeconds();
