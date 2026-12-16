@@ -24,6 +24,7 @@ ClientTankShell::ClientTankShell(gf::Id id, float cx,float cy, float crot): text
 void ClientTankShell::setX(float newX){x=newX;}
 void ClientTankShell::setY(float newY){y=newY;}
 void ClientTankShell::setRotation(float newRotation){rot=newRotation;}
+void ClientTankShell::setId(gf::Id newId){id=newId;}
 
 void ClientTankShell::setSprite(float scale){
     sprite.setPosition({x,y});

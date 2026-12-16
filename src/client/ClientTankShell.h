@@ -26,6 +26,7 @@ class ClientTankShell {
 		float x = 200;
 		float y = 200;
 		float rot = 0;
+		gf::Id id;
 
 		gf::Texture texture;
 		gf::Sprite sprite;
