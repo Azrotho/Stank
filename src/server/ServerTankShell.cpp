@@ -45,9 +45,13 @@ void ServerTankShell::setX(float newX){x=newX;}
 void ServerTankShell::setY(float newY){y=newY;}
 void ServerTankShell::setRotation(float newRotation){rot=newRotation;}
 void ServerTankShell::setDamages(float tankDamages){damages=tankDamages;}
+void ServerTankShell::setId(gf::Id newId){id=newId;}
+void ServerTankShell::setOwner(gf::Id newOwner){idOwner=newOwner;}
 
 float ServerTankShell::getX() const { return x;}
 float ServerTankShell::getY() const {return y;};
 float ServerTankShell::getRotation() const{return rot;};
 float ServerTankShell::getSpeed() const{return speed;};
 float ServerTankShell::getDamages() const{return damages;};
+gf::Id ServerTankShell::getId() const {return id;}
+gf::Id ServerTankShell::getOwner() const {return idOwner;}
