@@ -8,9 +8,10 @@
 #include <gf/Transform.h>
 //branchez vous liste d'initialisation, ça sauve des vies à ce qu'il parait
 //https://www.reddit.com/r/Cplusplus/comments/10z8e5e/what_is_the_difference_between_the_member/?tl=fr
-ClientTankShell::ClientTankShell(float cx,float cy, float crot): texture("sprite/PNG/Retina/shotThin.png"), sprite(texture){
+ClientTankShell::ClientTankShell(gf::Id id, float cx,float cy, float crot): texture("sprite/PNG/Retina/shotThin.png"), sprite(texture){
     setX(cx);
     setY(cy);
+    setId(id);
     setRotation(crot);
 }
 

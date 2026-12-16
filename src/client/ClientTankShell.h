@@ -1,21 +1,24 @@
-#ifndef STANK_PLAYER_H
-#define STANK_PLAYER_H
+#ifndef STANK_CLIENT_TANK_SHELL_H
+#define STANK_CLIENT_TANK_SHELL_H
 #include <cmath>
+#include <gf/Id.h>
 #include <gf/Sprite.h>
 #include <gf/Texture.h>
 
 class ClientTankShell {
 	public:
-		ClientTankShell(float x, float y, float rotation);
+		ClientTankShell(gf::Id, float x, float y, float rotation);
 
 		void move(float dt);
 
 		float getX() const;
+		gf::Id getId() const;
 		float getY() const;
 		float getRotation() const;
     void setRotation(float newRotation);
 		void setX(float newX);
 		void setY(float newY);
+		void setId(gf::Id newId);
 
 	private :
 		void setSprite(float posX, float posY, float rad,float scale);
@@ -30,4 +33,4 @@ class ClientTankShell {
 };
 
 
-#endif //STANK_PLAYER_H
+#endif //STANK_CLIENT_TANK_SHELL_H
