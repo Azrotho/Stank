@@ -47,14 +47,7 @@ void ServerTankShell::setY(float newY){y=newY;}
 void ServerTankShell::setRotation(float newRotation){rot=newRotation;}
 void ServerTankShell::setDamages(float tankDamages){damages=tankDamages;}
 
-void ServerTankShell::setSprite(float posX,float posY, float rad, float scale){
-    sprite.setPosition({posX,posY});
-    sprite.setScale(scale);
-    sprite.setRotation(rad);
-    sprite.setAnchor(gf::Anchor::Center);
-}
-
-float ServerTankShell::getX() const{ return x;}
+float ServerTankShell::getX() const { return x;}
 float ServerTankShell::getY() const {return y;};
 float ServerTankShell::getRotation() const{return rot;};
 float ServerTankShell::getSpeed() const{return speed;};

@@ -64,6 +64,20 @@ int gameLoop(ServerNetworking &networking){
             }
         }
 
+        for (auto& [id, shell] : serverTankShells.serverTankShells) {
+            shell.move(TICK_TIME);
+            if (shell.isDestructible()) {
+                serverTankShells.serverTankShells.erase(id);
+                for (auto& [id, player] : networking.m_players) {
+                    player.send(ServerShellDestroy{shell.getId()});
+                }
+            } else {
+                for (auto& [id, player] : networking.m_players) {
+                    player.send(ServerShellUpdate{shell.getId(), shell.getX(), shell.getY(), shell.getRotation()});
+                }
+            }
+        }
+
         //usleep((unsigned int) ((TICK_TIME - clock.getElapsedTime().asSeconds()) * 1000.0f));
         int time = (int) (TICK_TIME - clock.getElapsedTime().asSeconds()) * 1000.0f;
         std::this_thread::sleep_for (std::chrono::milliseconds(time));
