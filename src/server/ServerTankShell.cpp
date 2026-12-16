@@ -24,7 +24,6 @@ void ServerTankShell::move(float dt) {
     x+= (float) (cos(rad)*(speed*dt));
     y+= (float) (sin(rad)*(speed*dt));
     float spriteRot = (rot-90)* (M_PI/180.0f);
-    setSprite(x,y,spriteRot,2.0f);
     distanceMade+=speed*dt;
 }
 
