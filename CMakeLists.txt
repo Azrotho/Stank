@@ -75,7 +75,6 @@ target_link_libraries(stank_server
         box2d::box2d
         PRIVATE
         gf::net
-        gf::graphics
 )
 
 target_compile_options(stank_server

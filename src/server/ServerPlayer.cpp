@@ -4,6 +4,7 @@
 
 #include "ServerPlayer.h"
 #include "../common/Constants.h"
+#include <gf/Image.h>
 
 //branchez vous liste d'initialisation, ça sauve des vies à ce qu'il parait
 //https://www.reddit.com/r/Cplusplus/comments/10z8e5e/what_is_the_difference_between_the_member/?tl=fr
@@ -19,10 +20,10 @@ ServerPlayer::ServerPlayer(float cx,float cy, float crot, b2WorldId wId) : x(cx)
     bdef.rotation = b2MakeRot(rot);
     bodyId = b2CreateBody(wId, &bdef);
 
-    gf::Texture text("sprite/PNG/default/tank_red.png");//pour l'instant c'est comme ça et pas autrement (à modifier j'pense)
-    gf::Sprite sprite(text);
-    gf::RectF rectfSprite = sprite.getLocalBounds();
-    gf::Vector<float,2UL> size = rectfSprite.getSize();
+    
+    gf::Path path("sprite/PNG/default/tank_red.png");
+    gf::Image image(path);
+    gf::Vector2i size = image.getSize();
     //SCALE est la scale du sprite, 2.0f car makeBox prend la moitié des size
     float sx = size.x*SCALE/2.0f;
     float sy = size.y*SCALE/2.0f;
