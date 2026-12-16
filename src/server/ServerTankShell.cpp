@@ -19,12 +19,12 @@ ServerTankShell::ServerTankShell(gf::Id id, float cx,float cy, float crot, float
 
 
 void ServerTankShell::move(float dt) {
-    if (distanceToMake == (distanceMade+(speed*dt)) ) toDestroy();
+    if (distanceToMake <= (distanceMade+(speed*dt)) ) toDestroy();
     double rad = rot * (M_PI/180.0f);
     x+= (float) (cos(rad)*(speed*dt));
     y+= (float) (sin(rad)*(speed*dt));
     float spriteRot = (rot-90)* (M_PI/180.0f);
-    distanceMade+=speed*dt;
+    distanceMade = distanceMade + speed*dt;
 }
 
 void ServerTankShell::toDestroy() {
