@@ -114,7 +114,7 @@ int main() {
                         case ServerHello::type: {
                             ServerHello serverHello;
                             serverHello = packet.as<ServerHello>();
-                            gf::Log::info("Received ServerHello packet from server %s", serverHello.name.c_str());
+                            //gf::Log::info("Received ServerHello packet from server %s", serverHello.name.c_str());
                             break;
                         }
                         case ServerTankUpdate::type: {
@@ -176,20 +176,19 @@ int main() {
 
         // Draw the entities
         renderer.clear();
-        for (auto pair : players) {
-            Player player = std::move(pair.second);
+        for (auto& [id, player] : players) {
             float spriteRot = (player.getOrientation()-90.0f)* (M_PI/180.0f);
             player.setSprite(player.getX(),player.getY(),spriteRot,2.0f);
-            for (auto& [id, shell] : shells) {
-                shell.setSprite(2.0f);
-                gf::Sprite sprite = shell.getSprite();
-                renderer.draw(sprite);
-            }
             gf::Sprite s = player.getSprite();
             renderer.draw(s);
-            renderer.draw(text);
-            renderer.display();
         }
+        for (auto& [id, shell] : shells) {
+            shell.setSprite(2.0f);
+            gf::Sprite sprite = shell.getSprite();
+            renderer.draw(sprite);
+        }
+        renderer.draw(text);
+        renderer.display();
 
     }
     return 0;
