@@ -13,6 +13,7 @@
 #include "common/Protocol.h"
 #include "common/Constants.h"
 #include "server/ServerTankShellManager.h"
+#include "server/ServerUtility.h"
 
 int receive(){
     return 0;
@@ -44,6 +45,10 @@ int gameLoop(ServerNetworking &networking){
                     // TODO: do something with the clientMove data
                    // gf::Log::info(("Player " +  player.name + " sent a ClientMove packet\n").c_str());
                     player.move(ctrl.forward, ctrl.backward,ctrl.right, ctrl.left, TICK_TIME);
+                    if (ctrl.action == Action::Shoot) {
+                        ServerTankShell serverTankShell(ServerUtility::generateId(), player.getX(), player.getY(), player.getRotation(), 1.0f, player.id);
+                        serverTankShells.serverTankShells.insert({serverTankShell.getId(), serverTankShell});
+                    }
 
                     //send update ici (temporaire)
                     ServerTankUpdate update;
@@ -61,6 +66,20 @@ int gameLoop(ServerNetworking &networking){
                 default:
                     gf::Log::info(("Player " +  player.name + " sent a packet of an unknowed type\n").c_str());
                     break;
+            }
+        }
+
+        for (auto& [id, shell] : serverTankShells.serverTankShells) {
+            shell.move(TICK_TIME);
+            if (shell.isDestructible()) {
+                serverTankShells.serverTankShells.erase(id);
+                for (auto& [id, player] : networking.m_players) {
+                    player.send(ServerShellDestroy{shell.getId()});
+                }
+            } else {
+                for (auto& [id, player] : networking.m_players) {
+                    player.send(ServerShellUpdate{shell.getId(), shell.getX(), shell.getY(), shell.getRotation()});
+                }
             }
         }
 

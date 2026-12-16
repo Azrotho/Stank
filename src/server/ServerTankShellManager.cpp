@@ -3,3 +3,5 @@
 //
 
 #include "ServerTankShellManager.h"
+
+ServerTankShellManager::ServerTankShellManager() = default;
