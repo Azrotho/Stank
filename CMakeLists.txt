@@ -75,6 +75,7 @@ target_link_libraries(stank_server
         box2d::box2d
         PRIVATE
         gf::net
+        gf::graphics
 )
 
 target_compile_options(stank_server
@@ -93,4 +94,10 @@ add_custom_command(TARGET stank POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/data/stank"
         "$<TARGET_FILE_DIR:stank>/"
+)
+
+add_custom_command(TARGET stank_server POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/data/stank"
+        "$<TARGET_FILE_DIR:stank_server>/"
 )

@@ -13,6 +13,7 @@
 #include "common/Protocol.h"
 #include "common/Constants.h"
 #include "server/ServerTankShellManager.h"
+#include "server/ServerUtility.h"
 
 int receive(){
     return 0;
@@ -44,6 +45,10 @@ int gameLoop(ServerNetworking &networking){
                     // TODO: do something with the clientMove data
                    // gf::Log::info(("Player " +  player.name + " sent a ClientMove packet\n").c_str());
                     player.move(ctrl.forward, ctrl.backward,ctrl.right, ctrl.left, TICK_TIME);
+                    if (ctrl.action == Action::Shoot) {
+                        ServerTankShell serverTankShell(ServerUtility::generateId(), player.getX(), player.getY(), player.getRotation(), 1.0f, player.id);
+                        serverTankShells.serverTankShells.insert({serverTankShell.getId(), serverTankShell});
+                    }
 
                     //send update ici (temporaire)
                     ServerTankUpdate update;
