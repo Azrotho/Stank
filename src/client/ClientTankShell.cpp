@@ -8,7 +8,7 @@
 #include <gf/Transform.h>
 //branchez vous liste d'initialisation, ça sauve des vies à ce qu'il parait
 //https://www.reddit.com/r/Cplusplus/comments/10z8e5e/what_is_the_difference_between_the_member/?tl=fr
-ClientTankShell::ClientTankShell(gf::Id id, float cx,float cy, float crot): texture("sprite/PNG/Retina/shotThin.png"), sprite(texture){
+ClientTankShell::ClientTankShell(gf::Id id, float cx,float cy, float crot, const gf::Texture& texture) : sprite(texture){
     setX(cx);
     setY(cy);
     setId(id);
@@ -36,4 +36,4 @@ void ClientTankShell::setSprite(float scale){
 float ClientTankShell::getX() const{ return x;}
 float ClientTankShell::getY() const {return y;};
 float ClientTankShell::getOrientation() const{return rot;};
-gf::Sprite ClientTankShell::getSprite() const{return sprite;}
+gf::Sprite& ClientTankShell::getSprite() {return sprite;}

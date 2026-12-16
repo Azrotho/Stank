@@ -8,7 +8,7 @@
 
 //branchez vous liste d'initialisation, ça sauve des vies à ce qu'il parait
 //https://www.reddit.com/r/Cplusplus/comments/10z8e5e/what_is_the_difference_between_the_member/?tl=fr
-Player::Player(float x,float y, float orientation, const std::string& texturePath) : texture(texturePath), sprite(texture) {
+Player::Player(float x,float y, float orientation, const gf::Texture& texture) : sprite(texture) {
     this->m_coordX = x;
     this->m_coordY = y;
     this->m_orientation = orientation;
@@ -53,6 +53,6 @@ void Player::setSprite(float posX,float posY, float rad, float scale){
     sprite.setAnchor(gf::Anchor::Center);
 }
 
-gf::Sprite Player::getSprite(){
+gf::Sprite& Player::getSprite(){
     return sprite;
 }

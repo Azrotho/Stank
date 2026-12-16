@@ -13,7 +13,7 @@
 class Player {
 	public:
 		//Create a player instance with coordinates (x, y) , orientation rot and a texture path "texturePath"
-		Player(float x, float y, float rot, const std::string& texturePath);
+		Player(float x, float y, float rot, const gf::Texture& texture);
 
 		//returns coordinate x
 		float getX() const;
@@ -24,7 +24,7 @@ class Player {
 
 
 		//returns a the associated sprite
-		gf::Sprite getSprite();
+		gf::Sprite& getSprite();
 		//sets coordinates x to newX
 		void setX(float newX);
 		//sets coordinate y to newY
@@ -40,8 +40,7 @@ class Player {
 		float m_coordY;
 		float m_orientation;
 
-		gf::Texture texture;
-    	gf::Sprite sprite;
+    gf::Sprite sprite;
 
 };
 

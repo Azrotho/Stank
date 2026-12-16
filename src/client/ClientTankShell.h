@@ -7,7 +7,7 @@
 
 class ClientTankShell {
 	public:
-		ClientTankShell(gf::Id, float x, float y, float rotation);
+		ClientTankShell(gf::Id, float x, float y, float rotation, const gf::Texture& texture);
 
 		void move(float dt);
 
@@ -15,7 +15,7 @@ class ClientTankShell {
 		gf::Id getId() const;
 		float getY() const;
 		float getOrientation() const;
-		gf::Sprite getSprite() const;
+		gf::Sprite& getSprite();
     void setOrientation(float newOrientation);
 		void setX(float newX);
 		void setY(float newY);
@@ -28,7 +28,6 @@ class ClientTankShell {
 		float rot = 0;
 		gf::Id id;
 
-		gf::Texture texture;
 		gf::Sprite sprite;
 
 };

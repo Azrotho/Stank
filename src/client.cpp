@@ -23,8 +23,7 @@
 
 int main() {
 
-    std::map<gf::Id, Player> players;
-    std::map<gf::Id, ClientTankShell> shells;
+
 
     //set les touches :
     gf::Action rotateLeft("RotateLeft");
@@ -73,6 +72,11 @@ int main() {
 
 
     gf::Font font("DroidSans.ttf");
+    gf::Texture tankTexture("sprite/PNG/default/tank_red.png");
+    gf::Texture shellTexture("sprite/PNG/Retina/shotThin.png");
+
+    std::map<gf::Id, Player> players;
+    std::map<gf::Id, ClientTankShell> shells;
 
     gf::Text text("Hello gf!", font, 50);
     text.setColor(gf::Color4f(0.0f,0.0f,0.0f,1.0f));
@@ -125,9 +129,11 @@ int main() {
                                 player->setX(serverTankUpdate.x);
                                 player->setY(serverTankUpdate.y);
                                 player->setOrientation(serverTankUpdate.rot);
+                                gf::Log::info("%f %f %f \n", player->getX(), player->getY(), player->getOrientation());
                             } else {
-                                Player player(200,200,0, "sprite/PNG/default/tank_red.png");
+                                Player player(serverTankUpdate.x,serverTankUpdate.y,serverTankUpdate.rot, tankTexture);
                                 players.insert({serverTankUpdate.id, std::move(player)});
+                                gf::Log::info("Salut");
                             }
                             break;
                         }
@@ -140,7 +146,7 @@ int main() {
                                 clientTankShell->setY(serverShellUpdate.y);
                                 clientTankShell->setOrientation(serverShellUpdate.rot);
                             } else {
-                                ClientTankShell clientTankShell = ClientTankShell(serverShellUpdate.id, serverShellUpdate.x, serverShellUpdate.y, serverShellUpdate.rot);
+                                ClientTankShell clientTankShell = ClientTankShell(serverShellUpdate.id, serverShellUpdate.x, serverShellUpdate.y, serverShellUpdate.rot, shellTexture);
                                 shells.insert({serverShellUpdate.id, std::move(clientTankShell)});
                             }
                             break;
@@ -148,10 +154,7 @@ int main() {
                         case ServerShellDestroy::type: {
                             ServerShellDestroy serverShellDestroy;
                             serverShellDestroy = packet.as<ServerShellDestroy>();
-                            auto range = shells.equal_range(serverShellDestroy.id);
-                            for (range.first; range.first != range.second; ++range.first) {
-                                shells.erase(range.first);
-                            }
+                            shells.erase(serverShellDestroy.id);
                             break;
                         }
                         default:
@@ -176,16 +179,15 @@ int main() {
 
         // Draw the entities
         renderer.clear();
+
         for (auto& [id, player] : players) {
             float spriteRot = (player.getOrientation()-90.0f)* (M_PI/180.0f);
             player.setSprite(player.getX(),player.getY(),spriteRot,2.0f);
-            gf::Sprite s = player.getSprite();
-            renderer.draw(s);
+            renderer.draw(player.getSprite());
         }
         for (auto& [id, shell] : shells) {
             shell.setSprite(2.0f);
-            gf::Sprite sprite = shell.getSprite();
-            renderer.draw(sprite);
+            renderer.draw(shell.getSprite());
         }
         renderer.draw(text);
         renderer.display();
