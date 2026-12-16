@@ -71,7 +71,6 @@ int main() {
     gf::RenderWindow renderer(window);
     renderer.clear(gf::Color::White);
 
-    Player player(200,200,0, "sprite/PNG/default/tank_red.png");
 
     gf::Font font("DroidSans.ttf");
 
@@ -127,8 +126,8 @@ int main() {
                                 player->setY(serverTankUpdate.y);
                                 player->setOrientation(serverTankUpdate.rot);
                             } else {
-                                ClientTankShell clientTankShell = ClientTankShell(serverTankUpdate.id, serverTankUpdate.x, serverTankUpdate.y, serverTankUpdate.rot);
-                                shells.insert({serverTankUpdate.id, std::move(clientTankShell)});
+                                Player player(200,200,0, "sprite/PNG/default/tank_red.png");
+                                players.insert({serverTankUpdate.id, std::move(player)});
                             }
                             break;
                         }
@@ -177,17 +176,21 @@ int main() {
 
         // Draw the entities
         renderer.clear();
-        float spriteRot = (player.getOrientation()-90.0f)* (M_PI/180.0f);
-        player.setSprite(player.getX(),player.getY(),spriteRot,2.0f);
-        for (auto& [id, shell] : shells) {
-            shell.setSprite(2.0f);
-            gf::Sprite sprite = shell.getSprite();
-            renderer.draw(sprite);
+        for (auto pair : players) {
+            Player player = std::move(pair.second);
+            float spriteRot = (player.getOrientation()-90.0f)* (M_PI/180.0f);
+            player.setSprite(player.getX(),player.getY(),spriteRot,2.0f);
+            for (auto& [id, shell] : shells) {
+                shell.setSprite(2.0f);
+                gf::Sprite sprite = shell.getSprite();
+                renderer.draw(sprite);
+            }
+            gf::Sprite s = player.getSprite();
+            renderer.draw(s);
+            renderer.draw(text);
+            renderer.display();
         }
-        gf::Sprite s = player.getSprite();
-        renderer.draw(s);
-        renderer.draw(text);
-        renderer.display();
+
     }
     return 0;
 }
