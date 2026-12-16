@@ -74,7 +74,6 @@ int gameLoop(ServerNetworking &networking){
         for (auto& [id, shell] : serverTankShells.serverTankShells) {
             shell.move(TICK_TIME);
             if (shell.isDestructible()) {
-                gf::Log::info("BISOUS");
                 toDelete.insert(id);
                 for (auto& [id, player] : networking.m_players) {
                     player.send(ServerShellDestroy{shell.getId()});
