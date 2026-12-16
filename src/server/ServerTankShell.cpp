@@ -4,15 +4,17 @@
 
 #include "ServerTankShell.h"
 
+
 #include <gf/Transform.h>
 //branchez vous liste d'initialisation, ça sauve des vies à ce qu'il parait
 //https://www.reddit.com/r/Cplusplus/comments/10z8e5e/what_is_the_difference_between_the_member/?tl=fr
-ServerTankShell::ServerTankShell(float cx,float cy, float crot, float damage,int newIdOwner): texture("sprite/PNG/Retina/shotThin.png"), sprite(texture){
+ServerTankShell::ServerTankShell(gf::Id id, float cx,float cy, float crot, float damage, gf::Id newIdOwner) {
     setX(cx);
+    setId(id);
+    setOwner(newIdOwner);
     setY(cy);
     setRotation(crot);
     setDamages(damage);
-    idOwner = newIdOwner;
 }
 
 

@@ -3,10 +3,11 @@
 #include <cmath>
 #include <gf/Sprite.h>
 #include <gf/Texture.h>
+#include <gf/Id.h>
 
 class ServerTankShell {
 	public:
-		ServerTankShell(float x, float y, float rotation,float tankDamages,int newIdOwner);
+		ServerTankShell(gf::Id id, float x, float y, float rotation,float tankDamages, gf::Id newIdOwner);
 
 		void move(float dt);
 
@@ -24,23 +25,25 @@ class ServerTankShell {
 		void toDestroy();
 		bool isDestructible() const;
 
+		gf::Id getId() const;
+		gf::Id getOwner() const;
+
+		void setId(gf::Id newId);
+		void setOwner(gf::Id newOwner);
+
 	private :
-		void setSprite(float posX, float posY, float rad,float scale);
-
-		int idOwner;
-
 		float x = 200;
 		float y = 200;
 		float rot = 0;
 
+		gf::Id id;
+		gf::Id idOwner;
+
 		float speed = 0.0f;
         
-        float damages=0.0f;
+    float damages=0.0f;
 		float distanceToMake=100.0f;
 		float distanceMade=0.0f;
-
-		gf::Texture texture;
-		gf::Sprite sprite;
 
 		bool destroyMePlease=false;
 };
