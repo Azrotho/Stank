@@ -1,48 +1,36 @@
 #ifndef STANK_CLIENT_TANK_SHELL_H
 #define STANK_CLIENT_TANK_SHELL_H
 #include <cmath>
+#include <gf/Id.h>
 #include <gf/Sprite.h>
 #include <gf/Texture.h>
 
-class ServerTankShell {
+class ClientTankShell {
 	public:
-		ServerTankShell(float x, float y, float rotation,float tankDamages,int newIdOwner);
+		ClientTankShell(gf::Id, float x, float y, float rotation);
 
 		void move(float dt);
 
 		float getX() const;
+		gf::Id getId() const;
 		float getY() const;
 		float getRotation() const;
-		float getSpeed() const;
-        float getDamages() const;
-
-        void setRotation(float newRotation);
-        void setX(float newX);
-        void setY(float newY);
-        void setDamages(float tankDamages);
-
-		void toDestroy();
-		bool isDestructible() const;
+		gf::Sprite getSprite() const;
+    void setRotation(float newRotation);
+		void setX(float newX);
+		void setY(float newY);
+		void setId(gf::Id newId);
+		void setSprite(float scale);
 
 	private :
-		void setSprite(float posX, float posY, float rad,float scale);
-
-		int idOwner;
-
 		float x = 200;
 		float y = 200;
 		float rot = 0;
-
-		float speed = 0.0f;
-        
-        float damages=0.0f;
-		float distanceToMake=100.0f;
-		float distanceMade=0.0f;
+		gf::Id id;
 
 		gf::Texture texture;
 		gf::Sprite sprite;
 
-		bool destroyMePlease=false;
 };
 
 

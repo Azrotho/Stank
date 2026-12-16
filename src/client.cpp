@@ -18,9 +18,12 @@
 #include "common/Constants.h"
 
 #include "client/ClientNetwork.h"
+#include "client/ClientTankShell.h"
 #include "client/Player.h"
 
 int main() {
+
+    std::map<gf::Id, ClientTankShell> shells;
 
     //set les touches :
     gf::Action rotateLeft("RotateLeft");
@@ -123,6 +126,29 @@ int main() {
                            // gf::Log::info("Received ServerTankUpdate packet X=%f Y=%f ROT=%f \n", serverTankUpdate.x, serverTankUpdate.y, serverTankUpdate.rot);
                             break;
                         }
+                        case ServerShellUpdate::type: {
+                            ServerShellUpdate serverShellUpdate;
+                            serverShellUpdate = packet.as<ServerShellUpdate>();
+                            if (shells.find(serverShellUpdate.id) != shells.end()) {
+                                ClientTankShell *clientTankShell = &shells.find(serverShellUpdate.id)->second;
+                                clientTankShell->setX(serverShellUpdate.x);
+                                clientTankShell->setY(serverShellUpdate.y);
+                                clientTankShell->setRotation(serverShellUpdate.rot);
+                            } else {
+                                ClientTankShell clientTankShell = ClientTankShell(serverShellUpdate.id, serverShellUpdate.x, serverShellUpdate.y, serverShellUpdate.rot);
+                                shells.insert({serverShellUpdate.id, std::move(clientTankShell)});
+                            }
+                            break;
+                        }
+                        case ServerShellDestroy::type: {
+                            ServerShellDestroy serverShellDestroy;
+                            serverShellDestroy = packet.as<ServerShellDestroy>();
+                            auto range = shells.equal_range(serverShellDestroy.id);
+                            for (range.first; range.first != range.second; ++range.first) {
+                                shells.erase(range.first);
+                            }
+                            break;
+                        }
                         default:
                             gf::Log::info("Received packet of unknown type from server\n");
                             break;
@@ -147,6 +173,11 @@ int main() {
         renderer.clear();
         float spriteRot = (player.getOrientation()-90.0f)* (M_PI/180.0f);
         player.setSprite(player.getX(),player.getY(),spriteRot,2.0f);
+        for (auto& [id, shell] : shells) {
+            shell.setSprite(2.0f);
+            gf::Sprite sprite = shell.getSprite();
+            renderer.draw(sprite);
+        }
         gf::Sprite s = player.getSprite();
         renderer.draw(s);
         renderer.draw(text);
