@@ -129,11 +129,11 @@ int main() {
                                 player->setX(serverTankUpdate.x);
                                 player->setY(serverTankUpdate.y);
                                 player->setOrientation(serverTankUpdate.rot);
-                                gf::Log::info("%f %f %f \n", player->getX(), player->getY(), player->getOrientation());
+                                //gf::Log::info("%f %f %f \n", player->getX(), player->getY(), player->getOrientation());
                             } else {
                                 Player player(serverTankUpdate.x,serverTankUpdate.y,serverTankUpdate.rot, tankTexture);
                                 players.insert({serverTankUpdate.id, std::move(player)});
-                                gf::Log::info("Salut");
+                                //gf::Log::info("Salut");
                             }
                             break;
                         }
