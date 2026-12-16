@@ -15,14 +15,14 @@ class ClientTankShell {
 		gf::Id getId() const;
 		float getY() const;
 		float getRotation() const;
+		gf::Sprite getSprite() const;
     void setRotation(float newRotation);
 		void setX(float newX);
 		void setY(float newY);
 		void setId(gf::Id newId);
+		void setSprite(float scale);
 
 	private :
-		void setSprite(float posX, float posY, float rad,float scale);
-
 		float x = 200;
 		float y = 200;
 		float rot = 0;

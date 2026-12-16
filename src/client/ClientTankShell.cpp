@@ -25,13 +25,14 @@ void ClientTankShell::setX(float newX){x=newX;}
 void ClientTankShell::setY(float newY){y=newY;}
 void ClientTankShell::setRotation(float newRotation){rot=newRotation;}
 
-void ClientTankShell::setSprite(float posX,float posY, float rad, float scale){
-    sprite.setPosition({posX,posY});
+void ClientTankShell::setSprite(float scale){
+    sprite.setPosition({x,y});
     sprite.setScale(scale);
-    sprite.setRotation(rad);
+    sprite.setRotation(rot);
     sprite.setAnchor(gf::Anchor::Center);
 }
 
 float ClientTankShell::getX() const{ return x;}
 float ClientTankShell::getY() const {return y;};
 float ClientTankShell::getRotation() const{return rot;};
+gf::Sprite ClientTankShell::getSprite() const{return sprite;}

@@ -173,6 +173,11 @@ int main() {
         renderer.clear();
         float spriteRot = (player.getOrientation()-90.0f)* (M_PI/180.0f);
         player.setSprite(player.getX(),player.getY(),spriteRot,2.0f);
+        for (auto& [id, shell] : shells) {
+            shell.setSprite(2.0f);
+            gf::Sprite sprite = shell.getSprite();
+            renderer.draw(sprite);
+        }
         gf::Sprite s = player.getSprite();
         renderer.draw(s);
         renderer.draw(text);
