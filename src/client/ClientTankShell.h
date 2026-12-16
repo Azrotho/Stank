@@ -14,9 +14,9 @@ class ClientTankShell {
 		float getX() const;
 		gf::Id getId() const;
 		float getY() const;
-		float getRotation() const;
+		float getOrientation() const;
 		gf::Sprite getSprite() const;
-    void setRotation(float newRotation);
+    void setOrientation(float newOrientation);
 		void setX(float newX);
 		void setY(float newY);
 		void setId(gf::Id newId);

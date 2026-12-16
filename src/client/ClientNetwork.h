@@ -3,7 +3,7 @@
 //
 
 // Un grand merci au fichier https://github.com/Hatunruna/ggj2020/blob/master/code/bits/client/ClientNetwork.cc kekw
-// sinon impossible kekw
+// sinon impossible
 
 #ifndef STANK_NETWORKING_H
 #define STANK_NETWORKING_H

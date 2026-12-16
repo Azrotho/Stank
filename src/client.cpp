@@ -23,6 +23,7 @@
 
 int main() {
 
+    std::map<gf::Id, Player> players;
     std::map<gf::Id, ClientTankShell> shells;
 
     //set les touches :
@@ -114,16 +115,21 @@ int main() {
                         case ServerHello::type: {
                             ServerHello serverHello;
                             serverHello = packet.as<ServerHello>();
-                           // gf::Log::info("Received ServerHello packet from server my name is %s", serverHello.name.c_str());
+                            gf::Log::info("Received ServerHello packet from server %s", serverHello.name.c_str());
                             break;
                         }
                         case ServerTankUpdate::type: {
                             ServerTankUpdate serverTankUpdate;
                             serverTankUpdate = packet.as<ServerTankUpdate>();
-                            player.setX(serverTankUpdate.x);
-                            player.setY(serverTankUpdate.y);
-                            player.setOrientation(serverTankUpdate.rot);
-                           // gf::Log::info("Received ServerTankUpdate packet X=%f Y=%f ROT=%f \n", serverTankUpdate.x, serverTankUpdate.y, serverTankUpdate.rot);
+                            if (players.find(serverTankUpdate.id) != players.end()) {
+                                Player *player = &players.find(serverTankUpdate.id)->second;
+                                player->setX(serverTankUpdate.x);
+                                player->setY(serverTankUpdate.y);
+                                player->setOrientation(serverTankUpdate.rot);
+                            } else {
+                                ClientTankShell clientTankShell = ClientTankShell(serverTankUpdate.id, serverTankUpdate.x, serverTankUpdate.y, serverTankUpdate.rot);
+                                shells.insert({serverTankUpdate.id, std::move(clientTankShell)});
+                            }
                             break;
                         }
                         case ServerShellUpdate::type: {
@@ -133,7 +139,7 @@ int main() {
                                 ClientTankShell *clientTankShell = &shells.find(serverShellUpdate.id)->second;
                                 clientTankShell->setX(serverShellUpdate.x);
                                 clientTankShell->setY(serverShellUpdate.y);
-                                clientTankShell->setRotation(serverShellUpdate.rot);
+                                clientTankShell->setOrientation(serverShellUpdate.rot);
                             } else {
                                 ClientTankShell clientTankShell = ClientTankShell(serverShellUpdate.id, serverShellUpdate.x, serverShellUpdate.y, serverShellUpdate.rot);
                                 shells.insert({serverShellUpdate.id, std::move(clientTankShell)});

@@ -12,7 +12,7 @@ ClientTankShell::ClientTankShell(gf::Id id, float cx,float cy, float crot): text
     setX(cx);
     setY(cy);
     setId(id);
-    setRotation(crot);
+    setOrientation(crot);
 }
 
 /******************************
@@ -23,7 +23,7 @@ ClientTankShell::ClientTankShell(gf::Id id, float cx,float cy, float crot): text
 
 void ClientTankShell::setX(float newX){x=newX;}
 void ClientTankShell::setY(float newY){y=newY;}
-void ClientTankShell::setRotation(float newRotation){rot=newRotation;}
+void ClientTankShell::setOrientation(float newOrientation){rot=newOrientation;}
 void ClientTankShell::setId(gf::Id newId){id=newId;}
 
 void ClientTankShell::setSprite(float scale){
@@ -35,5 +35,5 @@ void ClientTankShell::setSprite(float scale){
 
 float ClientTankShell::getX() const{ return x;}
 float ClientTankShell::getY() const {return y;};
-float ClientTankShell::getRotation() const{return rot;};
+float ClientTankShell::getOrientation() const{return rot;};
 gf::Sprite ClientTankShell::getSprite() const{return sprite;}
