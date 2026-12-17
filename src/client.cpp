@@ -10,6 +10,8 @@
 #include <gf/Texture.h>
 #include <gf/Window.h>
 #include <gf/Action.h>
+#include <gf/ViewContainer.h>
+#include <gf/Views.h>
 #include <iostream>
 #include <random>
 #include <gf/Random.h>
@@ -23,6 +25,13 @@
 
 int main() {
 
+    gf::ViewContainer views;
+
+    gf::ExtendView view;
+    view.setCenter(gf::Vector2f(0, 0));
+    view.setSize(gf::Vector2f(1280, 720));
+
+    views.addView(view);
 
 
     //set les touches :
@@ -66,7 +75,10 @@ int main() {
     ClientNetwork networking;
     networking.start();
 
-    gf::Window window("Stank", { 640, 480 });
+    gf::Window window("Stank", { 1280, 720 });
+
+    views.setInitialFramebufferSize(window.getFramebufferSize());
+
     gf::RenderWindow renderer(window);
     renderer.clear(gf::Color::White);
 
@@ -77,6 +89,8 @@ int main() {
 
     std::map<gf::Id, Player> players;
     std::map<gf::Id, ClientTankShell> shells;
+
+    gf::Id myID = 0;
 
     gf::Text text("Hello gf!", font, 50);
     text.setColor(gf::Color4f(0.0f,0.0f,0.0f,1.0f));
@@ -119,6 +133,7 @@ int main() {
                             ServerHello serverHello;
                             serverHello = packet.as<ServerHello>();
                             //gf::Log::info("Received ServerHello packet from server %s", serverHello.name.c_str());
+                            myID = serverHello.id;
                             break;
                         }
                         case ServerTankUpdate::type: {
@@ -180,9 +195,14 @@ int main() {
         // Draw the entities
         renderer.clear();
 
+        renderer.setView(view);
+
         for (auto& [id, player] : players) {
             float spriteRot = (player.getOrientation()-90.0f)* (M_PI/180.0f);
             player.setSprite(player.getX(),player.getY(),spriteRot,2.0f);
+            if (id == myID) {
+                view.setCenter(gf::Vector2f(player.getX(),player.getY()));
+            }
             renderer.draw(player.getSprite());
         }
         for (auto& [id, shell] : shells) {
