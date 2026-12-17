@@ -152,6 +152,12 @@ int main() {
                             }
                             break;
                         }
+                        case ServerPlayerDisconnect::type: {
+                            ServerPlayerDisconnect serverPlayerDisconnect;
+                            serverPlayerDisconnect = packet.as<ServerPlayerDisconnect>();
+                            players.erase(serverPlayerDisconnect.id);
+                            break;
+                        }
                         case ServerShellUpdate::type: {
                             ServerShellUpdate serverShellUpdate;
                             serverShellUpdate = packet.as<ServerShellUpdate>();
