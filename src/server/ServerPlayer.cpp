@@ -42,6 +42,8 @@ void ServerPlayer::deceleration(float dt) {
     if (speed<0) speed+=(accel*dt)*5;
 }
 
+//return true si le tank avance
+//return false si le tank recule
 bool ServerPlayer::whatDir(){
     if(speed>=0)return true;
     return false;
@@ -100,7 +102,14 @@ void ServerPlayer::move(bool forward,bool backward,bool right,bool left,float dt
     y += (float) (sin(rad)*(speed*dt));
     float spriteRot = (rot-90)* (M_PI/180.0f);
 
+    reduceCooldown(dt);
+
     b2Body_SetTransform(bodyId, b2Vec2{x, y}, b2MakeRot(spriteRot));    
+}
+
+void ServerPlayer::reduceCooldown(float dt){
+    if(cooldown>0.0f)cooldown-=dt;
+    if(cooldown<0.0f)cooldown=0.0f;
 }
 
 /******************************
@@ -134,6 +143,10 @@ void ServerPlayer::setRotation(float newRotation){
     rot=newRotation;
 }
 
+void ServerPlayer::setCooldown(){
+    if(cooldown==0.0f)cooldown=reloadTime;
+}
+
 float ServerPlayer::getSpeed() const{
     return speed;
 }
@@ -144,6 +157,10 @@ b2BodyId ServerPlayer::getBodyId() const{
 
 b2ShapeId ServerPlayer::getShapeId() const{
     return shapeId;
+}
+
+float ServerPlayer::getCooldown() const{
+    return cooldown;
 }
 
 

@@ -35,6 +35,9 @@ class ServerPlayer {
 		void setY(float newY);
 		void setRotation(float newRotation);
 
+		void setCooldown(); //utilise une constante
+		float getCooldown() const;
+		void reduceCooldown(float dt);
 
         //c'était dans le struct donc j'le replace là
         gf::Id id = gf::InvalidId;
@@ -72,6 +75,7 @@ class ServerPlayer {
 		float damages=50.0f;
 	    float reloadTime=3.0f;
 
+		float cooldown=0.0f;
 
 		float x;
 		float y;

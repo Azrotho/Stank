@@ -46,8 +46,9 @@ int gameLoop(ServerNetworking &networking){
                     TankControls ctrl = clientMove.controls;
                     // TODO: do something with the clientMove data
                    // gf::Log::info(("Player " +  player.name + " sent a ClientMove packet\n").c_str());
-                    player.move(ctrl.forward, ctrl.backward,ctrl.right, ctrl.left, TICK_TIME);
-                    if (ctrl.action == Action::Shoot) {
+                    player.move(ctrl.forward, ctrl.backward,ctrl.right, ctrl.left, TICK_TIME); //réduit aussi le cooldown
+                    if (ctrl.action == Action::Shoot && player.getCooldown() == 0.0f) {
+                        player.setCooldown();
                         ServerTankShell serverTankShell(ServerUtility::generateId(), player.getX(), player.getY(), player.getRotation(), 1.0f, player.id);
                         serverTankShells.serverTankShells.insert({serverTankShell.getId(), serverTankShell});
                     }
