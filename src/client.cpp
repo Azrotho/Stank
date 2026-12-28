@@ -13,6 +13,7 @@
 #include <gf/ViewContainer.h>
 #include <gf/Views.h>
 #include <gf/Tmx.h>
+#include <gf/Paths.h>
 #include <iostream>
 #include <random>
 #include <gf/Random.h>
@@ -23,6 +24,7 @@
 #include "client/ClientNetwork.h"
 #include "client/ClientTankShell.h"
 #include "client/Player.h"
+#include "common/LayersMaker.h"
 
 int main() {
 
@@ -90,7 +92,14 @@ int main() {
     gf::Texture tankTexture("sprite/PNG/default/tank_red.png");
     gf::Texture shellTexture("sprite/PNG/Retina/shotThin.png");
 
-    tmxLayers.loadFromFile("map/map.tmx");
+    if (!tmxLayers.loadFromFile("map/map.tmx")) {
+        return EXIT_FAILURE;
+    }
+
+    LayersMaker orthogonalMaker;
+    orthogonalMaker.resources.addSearchDir(gf::Paths::getBasePath());
+    orthogonalMaker.resources.addSearchDir(gf::Paths::getCurrentPath());
+    tmxLayers.visitLayers(orthogonalMaker);
 
     std::map<gf::Id, Player> players;
     std::map<gf::Id, ClientTankShell> shells;
@@ -205,6 +214,11 @@ int main() {
 
         // Draw the entities
         renderer.clear();
+
+        for (auto& layer : orthogonalMaker.layers) {
+            layer.setScale(4.0f);
+            renderer.draw(layer);
+        }
 
         renderer.setView(view);
 

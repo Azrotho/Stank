@@ -19,7 +19,8 @@ add_executable(stank src/client.cpp
         src/client/ClientTankShell.cpp
         src/client/ClientTankShell.h
         src/common/Enums.h
-        src/common/Struct.h)
+        src/common/Struct.h
+        src/common/LayersMaker.h)
 
 
 add_subdirectory(vendor/box2d)
@@ -68,6 +69,7 @@ add_executable(stank_server
         src/server/ServerTankShell.h
         src/server/ServerTankShellManager.cpp
         src/server/ServerTankShellManager.h
+        src/common/LayersMaker.h
 )
 
 target_link_libraries(stank_server
