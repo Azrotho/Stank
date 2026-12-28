@@ -15,11 +15,7 @@
 #include "ServerUtility.h"
 #include "../common/Constants.h"
 
-ServerNetworking::ServerNetworking(gf::Random& random , b2WorldId worldId)
-: m_random(random)
-, m_listener(Service)
-, m_b2WorldId(worldId)
-{
+ServerNetworking::ServerNetworking(gf::Random& random , b2WorldId worldId) :m_b2WorldId(worldId), m_random(random), m_listener(Service)  {
     if (!m_listener) {
         throw std::runtime_error("Can not start listener.");
     }
