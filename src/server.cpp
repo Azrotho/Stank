@@ -67,7 +67,7 @@ int gameLoop(ServerNetworking &networking){
                     break;
                 }
                 default:
-                    gf::Log::info(("Player " +  player.name + " sent a packet of an unknowed type\n").c_str());
+                    gf::Log::info("A Player sent a packet of an unknowed type\n");
                     break;
             }
         }

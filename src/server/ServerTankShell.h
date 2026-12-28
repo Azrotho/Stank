@@ -15,12 +15,12 @@ class ServerTankShell {
 		float getY() const;
 		float getRotation() const;
 		float getSpeed() const;
-        float getDamages() const;
+    float getDamages() const;
 
-        void setRotation(float newRotation);
-        void setX(float newX);
-        void setY(float newY);
-        void setDamages(float tankDamages);
+    void setRotation(float newRotation);
+    void setX(float newX);
+    void setY(float newY);
+    void setDamages(float tankDamages);
 
 		void toDestroy();
 		bool isDestructible() const;
