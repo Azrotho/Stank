@@ -12,6 +12,7 @@
 #include <gf/Action.h>
 #include <gf/ViewContainer.h>
 #include <gf/Views.h>
+#include <gf/Tmx.h>
 #include <iostream>
 #include <random>
 #include <gf/Random.h>
@@ -26,6 +27,8 @@
 int main() {
 
     gf::ViewContainer views;
+
+    gf::TmxLayers tmxLayers;
 
     gf::ExtendView view;
     view.setCenter(gf::Vector2f(0, 0));
@@ -86,6 +89,8 @@ int main() {
     gf::Font font("DroidSans.ttf");
     gf::Texture tankTexture("sprite/PNG/default/tank_red.png");
     gf::Texture shellTexture("sprite/PNG/Retina/shotThin.png");
+
+    tmxLayers.loadFromFile("map/map.tmx");
 
     std::map<gf::Id, Player> players;
     std::map<gf::Id, ClientTankShell> shells;
