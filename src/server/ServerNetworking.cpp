@@ -62,11 +62,11 @@ void ServerNetworking::run() {
 
                     case gf::SocketStatus::Error:
                         gf::Log::error("(SERVER) {%" PRIX64 "} Error receiving data.\n", player.id);
-
-                        case gf::SocketStatus::Close:
-                            gf::Log::info("(SERVER) {%" PRIX64 "} Socket closed.\n", player.id);
-                            purgatory.push_back(player.id);
-                            break;
+                        break;
+                    case gf::SocketStatus::Close:
+                        gf::Log::info("(SERVER) {%" PRIX64 "} Socket closed.\n", player.id);
+                        purgatory.push_back(player.id);
+                        break;
                     case gf::SocketStatus::Block:
                         assert(false);
                         break;

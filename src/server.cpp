@@ -32,7 +32,7 @@ int gameLoop(ServerNetworking &networking){
     ServerTankShellManager serverTankShells;
     //Second: start a 30 TPS loop
     while (true) {
-        float dt = clock.restart().asSeconds();
+        //float dt = clock.restart().asSeconds();
         std::pair<gf::Id, gf::Packet> pocketPair;
         while (networking.queue.poll(pocketPair)) {
             auto& [id, packet] = pocketPair;

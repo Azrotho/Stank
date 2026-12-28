@@ -7,7 +7,6 @@
 
 #include <string>
 #include <gf/Id.h>
-#include <gf/SerializationOps.h>
 
 #include "Struct.h"
 
@@ -22,7 +21,7 @@ struct ClientHello {
 };
 
 template<typename Archive>
-Archive& operator|(Archive& ar, ClientHello& data) {
+Archive& operator|(Archive& ar, ClientHello&) {
 	return ar;
 }
 
@@ -42,7 +41,7 @@ struct ClientDisconnect {
 };
 
 template <typename Archive>
-Archive& operator|(Archive& ar, ClientDisconnect& data) {
+Archive& operator|(Archive& ar, ClientDisconnect&) {
 	return ar;
 }
 
@@ -113,7 +112,7 @@ struct ServerPlayerConnect {
 };
 
 template <typename Archive>
-Archive& operator|(Archive& ar, ServerPlayerConnect& data) {
+Archive& operator|(Archive& ar, ServerPlayerConnect&) {
 	return ar;
 }
 
